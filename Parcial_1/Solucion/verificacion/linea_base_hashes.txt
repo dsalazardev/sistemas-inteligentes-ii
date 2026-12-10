@@ -1,0 +1,11 @@
+# Línea base SHA-256 de los archivos originales del curso (INTOCABLES)
+# Generado por la fase apply del change solucion-parcial-1
+# Formato: sha256 | bytes | mtime_iso | ruta_relativa
+
+4555f87f37647f4f836bb45f545cffc540fb782bdf4087227dca29f5ca8cf41c | 122727 | 2026-09-19T09:59:50 | Parcial_1\1 - Introducción al aprendizaje de máquina.ipynb
+018661760c2d9465cc6e54a69b0686c6211ead822e80cfec5cdc176be7bbaea9 | 199070 | 2026-09-19T09:59:50 | Parcial_1\2 - Clasificadores_generativos y validación.ipynb
+3d081b8607767be3e2a649803898501a92190b44e38e935ec7d46d97d0305811 | 22176 | 2026-09-19T09:59:50 | Parcial_1\3 - Inferencia bayesiana.ipynb
+b271a70546136806dac0205527635bc05d6224eb996fc01242b645f53e9015cd | 2144 | 2026-09-20T13:29:22 | Parcial_1\Parcial1.md
+17812dcf2bf9e3456468a30fc20befcf655dd952927dc3a07ebb98365ec94274 | 18867 | 2026-09-19T09:59:50 | Parcial_1\Parcial1.pdf
+19c9f40acefe9436ee0959ffbad657f3489738e5ca131671da80662fc47b4060 | 247326 | 2026-09-19T09:59:49 | Parcial_1.zip
+46649969cf70b55816d1c77de03ac8bd906f03d0ee4b02ec4dfc927edf1cda4b | 56299 | 2026-08-31T17:30:16 | 1 - Introducción al aprendizaje de máquina versión estudiantes.ipynb

@@ -1,0 +1,9 @@
+# Línea base SHA-256 de los archivos intocables del Tercer Parcial
+# Generado por la fase apply del change solucion-parcial-3
+# Formato: sha256 | bytes | mtime_iso | ruta_relativa
+
+619818dd5b8882bd391665f6115bab2f17d64bf619e039a06090b4865839ae5a | 1082335 | 2026-12-03T18:38:58 | Parcial_3\7 - Selección_características.ipynb
+841926f6ec0e6d57610bf2c78fe3c058242e40e81f10b457f1ec1637c86cbd23 | 70607 | 2026-12-03T18:38:44 | Parcial_3\8 - Decision_Trees.ipynb
+f51840181081c56fde810ab2015f25ce4ee60025e6ff1f74ef11f1d7aaa09813 | 656727 | 2026-12-03T18:38:53 | Parcial_3\10 - Clustering.ipynb
+8ba4c7dd1bfcce94272f39579fd5ff32f1d3554e59a0f492653e72e2e468505f | 20381 | 2026-12-03T18:38:20 | Parcial_3\Parcial3B.pdf
+46d52186b84e20be52918adb93e8fb9926b34795ff7504c24350ae0616a04bbd | 76467 | 2023-05-22T22:24:10 | Parcial_3\data\ionosphere\ionosphere.data
