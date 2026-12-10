@@ -1,0 +1,398 @@
+VALIDACIONES LOCALES — PROYECTO FINAL LORA
+Fecha: 2026-12-10
+Máquina: Windows, Python 3.15.1 (system), pandas 3.1.1, numpy 2.5.5
+Notebook: Proyecto_Final/Solucion/Daner_Alejandro_Salazar_Colorado_Proyecto_Final.ipynb
+Dataset: khaledmahmoud/spanish_simplification_20k, data.jsonl
+Archivo local: C:\Users\USUARIO\AppData\Local\Temp\opencode\proyecto_final_lora\data.jsonl
+Bytes: 49.820.854
+SHA-256: 98b59b258379463c23a6521244a8b58056238bde4c4e20e5e5700d3357552fbd
+
+Alcance: se validó todo lo que no requiere entrenamiento ni generación. NO se ejecutó torch para entrenar, NO se generó texto con el modelo y NO se modificó el notebook ATENEA original. Las tareas [COLAB] quedan pendientes de la corrida real.
+
+================================================================================
+A. NBFORMAT / JSON
+Comando: nbformat.read + nbformat.validate (nbformat 5.11.1, entorno ppt-master)
+Salida real:
+  nbformat.read: OK
+  nbformat.validate: OK
+  version: 4 5
+  cells: 29 | code: 18 | markdown: 11
+  code cells with outputs/execution_count: []
+Resultado: A PASA. El notebook es JSON válido, con 29 celdas bien formadas y sin ejecuciones previas.
+
+================================================================================
+B. AST / SINTAXIS
+Comando: compile(cell_source, "cell_i", "exec") para cada celda de código.
+Salida real: 18/18 celdas de código compilan; 0 errores de sintaxis.
+  code: 18 | markdown: 11 | errores: 0
+Resultado: B PASA. Las 18 celdas de código compilan.
+
+================================================================================
+C. DATOS, FILTRO Y PARTICIÓN (celdas reales del notebook, con data.jsonl)
+Comando: ejecutar las celdas 1.1, 1.2 y 1.3 del notebook usando el archivo local y un
+hf_hub_download simulado que devuelve ese archivo. No se usó torch.
+
+C.1 Auditoría:
+  Archivo: data.jsonl
+  Bytes: 49820854
+  SHA-256: 98b59b258379463c23a6521244a8b58056238bde4c4e20e5e5700d3357552fbd
+  shape original: (20387, 13)
+  columnas: source_hash, category, newspaper, language, target_length, sample_index,
+            text, simplified, meaning_score, source_accessibility_score,
+            simplified_accessibility_score, accessibility_delta, english_translation
+  Idioma: {'es': 20387}
+  Categorías: economy 1700, military 1700, politics 1700, religion 1700, sport 1700,
+              tech 1700, fashion 1699, medicine 1699, alimentation 1698,
+              motor 1698, astronomy 1697, play 1696
+  Longitudes: short 6811, medium 6789, long 6787
+  Periódicos distintos: 80
+  Palabras original: mediana 95.0, media 111.75, p95 211.0, max 260
+  Palabras simplificado: mediana 99.0, media 115.45, p95 218.0, max 268
+  meaning_score: mean 99.475, std 1.028, min 35.0, max 100.0
+  accessibility_delta: mean 14.145, std 4.658, min -14.0, max 36.0
+  source_hash grupos: 10190 | duplicados de source_hash: 10197
+  Duplicados exactos (text, simplified): 0
+  HALLAZGO: el máximo real de accessibility_delta es +36, no +34 como decía la ficha
+  de diseño. Se reporta +36; el hash y los conteos 20.387/20.374/13 sí coinciden.
+
+C.2 Filtro:
+  Total inicial: 20387
+  Descartados: 13 (0.0638 %)
+  Total final: 20374
+  Desglose por regla (pueden solaparse; la unión es la cifra que manda):
+    meaning_score < 90: 6
+    accessibility_delta <= 0: 7
+    duplicados exactos: 0
+    campos vacíos: 0
+    unión descartada: 13
+  Sensibilidad (filas conservadas):
+    umbral 80: 20377
+    umbral 90: 20374
+    umbral 95: 20330
+  Pares problemáticos: 13 (se guardan en resultados/pares_problematicos.csv)
+  Resultado: coincide exactamente con el brief: 13 de 20.387, 20.374 restantes.
+
+C.3 Particiones y muestras:
+  Tamaños: train 4000, val 500, test 1000
+  Categoría x partición:
+    alimentation  test 82  train 332  val 42
+    astronomy     test 82  train 332  val 40
+    economy       test 84  train 334  val 42
+    fashion       test 84  train 334  val 42
+    medicine      test 82  train 332  val 42
+    military      test 84  train 334  val 42
+    motor         test 84  train 334  val 42
+    play          test 84  train 334  val 42
+    politics      test 84  train 334  val 42
+    religion      test 84  train 334  val 42
+    sport         test 82  train 332  val 40
+    tech          test 84  train 334  val 42
+  Intersección source_hash train-val: 0
+  Intersección source_hash train-test: 0
+  Intersección source_hash val-test: 0
+  Grupos por tamaño en el dataset filtrado: {1: 26, 2: 10154, 4: 10}
+  El subconjunto de 5.500 usa solo grupos de tamaño 2 para no partir grupos;
+  los grupos de tamaño 1 y 4 quedan fuera del subconjunto y se reportan.
+  Muestra automática: 300 textos; 25 por categoría (12 categorías).
+  Muestra de rúbrica: 12 fuentes; subconjunto de la automática: True; una por categoría.
+  Few-shot: 3 ejemplos de train, uno short, uno medium y uno long:
+    fila_09265 (long), fila_06302 (medium), fila_06372 (short)
+  Few-shot viene de train: True
+  Resultado: C PASA. Particiones exactas, sin fuga y muestras reproducibles con semilla 42.
+
+================================================================================
+D. MÉTRICAS PURAS — 3 FRASES DE CONTROL
+Comando: ejecutar la celda 2.1 del notebook (mismas funciones).
+Salida real:
+  Control 1: palabras=6 frases=1 ppf=6.0 szigriszt=107.39 fernandez_huerta=110.72
+             frases_largas=0.0 jerga=0
+  Control 2: palabras=12 frases=1 ppf=12.0 szigriszt=13.13 fernandez_huerta=19.6
+             frases_largas=0.0 jerga=0
+  Control 3: palabras=12 frases=1 ppf=12.0 szigriszt=44.28 fernandez_huerta=49.6
+             frases_largas=0.0 jerga=0
+  Control de fórmulas (S=2, F=10): Szigriszt=72.2350 | Fernández-Huerta=76.6400 |
+             FH forma por 100 palabras=76.6400
+  Equivalencia de las dos formas de Fernández-Huerta: True
+  Nota: Szigriszt y Fernández-Huerta son fórmulas publicadas distintas; no se espera
+  que coincidan entre sí. La comprobación de transcripción se hizo entre las dos formas
+  equivalentes de Fernández-Huerta (sílabas por 100 palabras vs sílabas por palabra).
+
+Prueba de monotonía (3.3):
+  una frase larga: ppf 25.0, szigriszt 17.36, fh 22.94
+  frases cortas:   ppf 4.25, szigriszt 34.01, fh 40.15
+  frases cortas suben ambos índices: True
+  palabras simples:              ppf 11.0, szigriszt 105.22, fh 108.35
+  palabras con más sílabas:      ppf 9.0,  szigriszt -16.75, fh -9.01
+  más sílabas por palabra bajan ambos índices: True
+Resultado: D PASA.
+
+================================================================================
+E. FIDELIDAD — CASOS DE CONTROL
+Comando: ejecutar la celda 2.1 del notebook.
+Original: "El plazo es de 15 días hábiles y el costo es de 20.000 pesos."
+  conserva: conserva_datos=True, agrega_datos=False, solape=0.8,
+            fidelidad_0_3=3, cumple=True
+  inventa:  conserva_datos=False, agrega_datos=True, solape=0.6,
+            fidelidad_0_3=1, cumple=False
+  vacía:    conserva_datos=False, agrega_datos=False, solape=0.0,
+            fidelidad_0_3=1, cumple=False
+
+Criterios de cumplimiento (3.4):
+  pasa:           ppf=6.5, jerga=0, conserva=True, agrega=False, mantiene=True,
+                  cumple=True, cumple_sin_solape=True
+  falla_ppf:      ppf=26.0, ... cumple=False
+  falla_jerga:    jerga=1, ... cumple=False
+  falla_conserva: conserva=False, ... cumple=False
+  falla_agrega:   agrega=True, ... cumple=False
+  falla_mantiene: mantiene=False, ... cumple=False
+Resultado: E PASA. Un texto solo cumple si satisface todos los criterios.
+
+Bootstrap pareado (3.5):
+  Datos sintéticos con diferencia 0: efecto=0.0, IC95=[0.0, 0.0], n_pares=20.
+  Dos ejecuciones iguales: True | efecto 0 y CI contiene 0: True.
+Resultado: bootstrap determinista con semilla 42.
+
+================================================================================
+F. GUARDAS DE IMPORTS
+Comando: grep sobre las celdas de código del notebook.
+Hallazgos reales:
+  Celda 0 (entorno): import torch (línea 19), import peft (línea 21).
+    - Son necesarios para detectar CUDA (torch.cuda.is_available) y para ejecutar
+      LoRA también en CPU. No son imports de cuantización.
+  Celda 3.1 (cargar_base): BitsAndBytesConfig (líneas 15-16) dentro de
+    if DEVICE == "cuda":.
+  Celda 4.1 (crear_adaptador): prepare_model_for_kbit_training (líneas 23-24)
+    dentro de if DEVICE == "cuda":.
+  bitsandbytes: aparece en la cadena de instalación y en la lectura de versión por
+    importlib.metadata, no como import; no se importa en CPU.
+Resultado: F PASA con la excepción documentada: torch y peft se importan en la celda
+de entorno porque el notebook debe arrancar en CPU; bitsandbytes y BitsAndBytesConfig
+solo se usan/importan en la rama CUDA. La regla literal "ningún import torch/peft
+fuera de DEVICE==cuda" es imposible si se quiere detectar el dispositivo y ejecutar
+LoRA en CPU; se declara la excepción en lugar de ocultarla.
+
+Barrido de cifras de resultados en markdown:
+  No se encontraron líneas de markdown con accuracy/pérdida/loss/szigriszt/fidelidad/
+  cumple/tiempo/VRAM asignadas a un número. Las cifras de resultados están como
+  [PENDIENTE: se completa con la salida real de Colab].
+
+================================================================================
+G. COBERTURA DE TAREAS
+Comando: openspec instructions apply --change proyecto-final-lora --json
+Salida real:
+  total: 70 | complete: 34 | remaining: 36 | state: ready
+Cerradas en esta fase (34):
+  1.1, 1.2, 1.3, 1.4, 2.1, 2.2, 2.3, 2.4, 2.5,
+  3.1, 3.2, 3.3, 3.4, 3.5, 3.8,
+  4.2, 4.3, 4.5, 4.6, 4.7, 5.1, 5.2, 6.1, 7.1, 7.2,
+  10.6, 10.7, 10.9,
+  11.1, 11.2, 11.3, 11.4, 11.5, 11.6
+Pendientes (36): 2.6, 3.6, 3.7, 4.1, 4.4, 5.3, 5.4, 5.5,
+  6.2, 6.3, 6.4, 6.5, 7.3, 7.4, 7.5, 8.1-8.7, 9.1-9.8,
+  10.1-10.5, 10.8.
+  (Las que requieren la corrida real están marcadas [COLAB] en tasks.md; 2.6, 3.6 y 3.7
+  dependen del borrador del informe y de las salidas reales.)
+Notas:
+  - 1.2 se actualizó: el entregable se mutó, tiene 29 celdas (18 de código), no 38.
+  - 4.5 se actualizó: el test se usa en baselines/evaluación, no para entrenar ni elegir.
+  - 4.2 se marcó por inspección/grep de la rama CUDA; la ejecución GPU se valida en 10.1.
+  - 2.6, 3.6 y 3.7 dependen del borrador del informe y de las salidas reales; no se marcan.
+
+================================================================================
+H. CALIBRACIÓN 0,15 (compuerta)
+Comando: ejecutar la celda 2.2 del notebook sobre val_df (500 pares) con semilla 42.
+Salida real:
+  umbral  TPR    FPR      J  positivos  negativos
+   0.10  1.0 0.7213 0.2787        500       1082
+   0.15  1.0 0.6740 0.3260        500       1011
+   0.20  1.0 0.6667 0.3333        500       1000
+  Mejor umbral por Youden: 0.50
+  J(0.15) IC95 bootstrap: [0.3026, 0.3487]
+  GATE_ESTABLE: False
+  Decisión: 0,15 NO separa de forma estable. Se desactiva la compuerta dura; se reporta
+  solape_contenido continuo y se usa cumple_sin_solape / fidelidad_propia_0_2.
+Consecuencia: el notebook no usa 0,15 como compuerta dura; es el comportamiento previsto
+por el diseño cuando la separación no es estable.
+
+================================================================================
+I. MAX_LEN (prueba con tokenizer simulado)
+Comando: ejecutar la celda 1.4 con un tokenizer simulado (no descarga el modelo).
+Salida real:
+  Percentiles de longitud total (prompt + respuesta): p50=195.0, p95=425.0, p99=461.0
+  MAX_LEN: 448 | MAX_NEW_TOKENS: 224 | MAX_INPUT_TOKENS: 1536
+  Pares de train que exceden MAX_LEN: 75 (1.88 %)
+Nota: los percentiles son del tokenizer simulado; en Colab se recalculan con el
+tokenizer real de Qwen2.5. La lógica de cálculo y el tope 640/320 sí quedaron probados.
+
+================================================================================
+J. CIERRE
+- El notebook abre, compila y ejecuta sus celdas de datos/métricas/calibración.
+- No se ejecutó entrenamiento ni generación.
+- No se modificó el notebook ATENEA original (hash D0564958...4AC4F5).
+- El material del docente se registró en verificacion/linea_base_hashes.txt.
+- La corrida completa en Colab y las tareas [COLAB] quedan pendientes.
+
+================================================================================
+K. PARCHE DE LA GUARDA DE LOTE — CELDA 13 (2026-12-10)
+================================================================================
+Motivo: la guarda antigua exigía igualdad bit a bit entre lote 1 y lote 8.
+Con padding y cuantización 4-bit eso no es garantizable; el empate en greedy puede
+cambiar la continuación. La función `generar_lote` no se tocó.
+
+V1. SINTAXIS:
+  Comando: compile() sobre las 18 celdas de código.
+  Salida real: 18 celdas de codigo; errores=0.
+  Resultado: V1 PASA.
+
+V2. NBFORMAT:
+  Comando: nbformat.read + nbformat.validate.
+  Salida real: read OK, validate OK | version 4 5 | cells 29 | code 18.
+  Resultado: V2 PASA.
+
+V3. PRUEBA UNITARIA DE LA GUARDA (función pura, sin modelo):
+  (a) 8 iguales: NO LANZA | {'n': 8, 'identicos': 8, 'frac_identicos': 1.0,
+      'vacias': 0, 'dif_media_palabras': 0.0}
+  (b) 1 de 8 distinto: NO LANZA | {'n': 8, 'identicos': 7, 'frac_identicos': 0.875,
+      'vacias': 0, 'dif_media_palabras': 0.0}
+  (c) 8 de 8 distintos, palabras parecidas: NO LANZA | {'n': 8, 'identicos': 0,
+      'frac_identicos': 0.0, 'vacias': 0, 'dif_media_palabras': 1.0}
+  (d) una salida vacía: LANZA RuntimeError | "El lote produjo 1 salidas vacias:
+      bug real de generacion, no divergencia numerica. Revisa padding_side y pad_token_id."
+  (e) diferencia media de 30 palabras: LANZA RuntimeError | "Divergencia absurda
+      entre lote 1 y lote 8: diferencia media de 30.0 palabras."
+  Resultado: V3 PASA. La tasa de coincidencia se reporta, no bloquea; solo bloquean
+  las salidas vacías y la divergencia media > 25 palabras.
+
+V4. INTEGRIDAD DEL REEMPLAZO (grep en celda 13):
+  no 'a != b': True
+  no mensaje antiguo: True
+  sí CONTROL_BATCH: True
+  sí control_batch.json: True
+  sí guarda vacías: True
+  sí guarda divergencia: True
+  Resultado: V4 PASA.
+
+V5. DEPENDENCIAS CRUZADAS:
+  Se buscaron las variables a/b en las demás celdas. Las apariciones son variables
+  locales de otros contextos (zip de sílabas, bucles de split, lotes, textos), no las
+  listas de control de la celda 13. Ninguna celda posterior depende de esas listas.
+  Resultado: V5 PASA.
+
+V6. ARTEFACTOS:
+  RESULTADOS definido en celda 3: True
+  control_batch.json en celda 13: True
+  RESULTADOS se usa antes de celda 13: True
+  directorio resultados existe en el proyecto: True
+  Resultado: V6 PASA.
+
+Evidencia del fallo original: verificacion/evidencia_error_celda13.txt (fecha,
+stdout, ename/evalue, traceback). La celda 13 quedó con outputs=[] y
+execution_count=None. Las celdas 3,5,6,7,8,10,11 conservan sus salidas.
+Resumen de ejecución en Colab: 8 celdas intentadas; 7 completaron (3,5,6,7,8,10,11);
+la celda 13 falló; las celdas 15,16,18,20,21,22,23,24,26,28 no se ejecutaron.
+
+Limitación documentada en la sección 8 del notebook y en README:
+la generación por lotes no es bit a bit equivalente a la individual por reordenamiento
+de operaciones en punto flotante y cuantización de 4 bits; las cuatro condiciones usan
+el mismo tamaño de lote, de modo que la comparación entre ellas es consistente. La
+invariancia al tamaño de lote no se asume y se reporta `resultados/control_batch.json`.
+
+================================================================================
+L. CORRECCIÓN DE LONGITUD, PRECISIÓN Y TRAZABILIDAD (2026-12-10)
+================================================================================
+Motivo: la corrida real descartó 1.128/4.000 pares de train (28,2 %) por longitud,
+particiones.csv registraba 4.000/500/1.000 aunque la corrida usaba 2.872/357, el
+total de parámetros no cuadraba y el notebook solo contemplaba 4-bit.
+
+V1. SINTAXIS:
+  Comando: compile() sobre las 18 celdas de código.
+  Salida real: 18 celdas de codigo; errores=0.
+  Resultado: V1 PASA.
+
+V2. NBFORMAT:
+  Comando: nbformat.read + nbformat.validate.
+  Salida real: read OK, validate OK | version 4 5 | cells 29 | code 18.
+  Resultado: V2 PASA.
+
+V3. POLÍTICA DE PRECISIÓN (función extraída de la celda 3):
+  (a) sin CUDA                -> fp32
+  (b) CUDA, 8 GB, bf16 sí     -> bf16
+  (c) CUDA, 16 GB, bf16 no    -> fp16
+  (d) CUDA, 4 GB              -> 4bit
+  Además, la celda 3 ejecutada en CPU (sin GPU) produjo:
+    DEVICE: cpu | MODO: humo
+    PRECISION solicitada: auto | efectiva: fp32 | USAR_4BIT: False
+    bitsandbytes: no instalado / no importado
+    entorno.json: plataforma Windows, device cpu, gpu null, precision fp32, usa_bitsandbytes false
+    Versiones de esta validación local: torch 2.15.0+cpu, transformers 5.24.1, peft 0.22.0.
+    No es la corrida de la RTX 4060; allí se usarán las versiones del entorno 3.12.
+  Resultado: V3 PASA.
+
+V4. MAX_LEN CON TOKENIZER REAL:
+  Se tokenizaron los 20.374 pares filtrados con el tokenizer real de Qwen
+  (61 s; longitudes guardadas en longitudes_reales.csv). La tabla real:
+    max_len  conservados    pct
+      256         1632   8.010
+      320         6739  33.076
+      384         8127  39.889
+      448        12112  59.448
+      512        13507  66.295
+      576        13727  67.375
+      640        14528  71.307
+      768        18746  92.009
+  Percentiles: p50=417.5 | p90=755.0 | p95=794.0 | p99=861.0 | max=992.
+  MAX_LEN elegido: 768 | conserva 18.746/20.374 (92,01 %).
+  NO alcanza el 95 % porque el p95 real es 794 y el tope de 768 no lo cubre.
+  Se declara el 7,99 % restante; no se maquilla.
+  Nota de método: la celda 8 se ejecutó con un replay de esas longitudes reales
+  (el comando que tokenizaba de nuevo fue cortado por el harness); la tabla y los
+  conteos son los medidos con el tokenizer real.
+
+V5. PARTITIONES REALES:
+  Salida real:
+    MAX_LEN: 768 | MAX_NEW_TOKENS: 320
+    df_f: 20374 | elegible: 18746 | conservado: 92.009 %
+    particiones: {'train': 4000, 'val': 500, 'test': 1000}
+    train/val/test df: 4000 500 1000
+    muestra300: 300 | muestra12: 12 | few_shot: 3
+  particiones.csv counts: {'train': 4000, 'val': 500, 'test': 1000}
+  resumen_particiones.json:
+    pedido: {train: 4000, val: 500, test: 1000}
+    alcanzado: {train: 4000, val: 500, test: 1000}
+    descartados_por_longitud: {n: 1628, pct: 7.991}
+    motivo: "subir_max_len: ningun candidato <=768 alcanzo 95%; se elige 768
+             y se conserva 92.01% (p95=794.0)"
+  Coincide exactamente con lo impreso y con particiones.csv.
+  Resultado: V5 PASA.
+
+V6. SIN FUGA:
+  Intersección source_hash train-val: 0
+  Intersección source_hash train-test: 0
+  Intersección source_hash val-test: 0
+  Resultado: V6 PASA.
+
+V7. GUARDAS DE IMPORTACIÓN:
+  bitsandbytes import a nivel de módulo: False
+  BitsAndBytesConfig en celda 13: True, dentro de if PRECISION_EFECTIVA == "4bit":
+  prepare_model_for_kbit_training en celda 15: True, dentro de if PRECISION_EFECTIVA == "4bit":
+  Resultado: V7 PASA. En fp16/bf16 no se importa bitsandbytes ni se llama prepare_model_for_kbit_training.
+
+V8. PARÁMETROS MEDIDOS:
+  Celda 13:
+    n_tot = sum(p.numel() for p in m.parameters())
+    PARAMS_MODELO = {"id": m.config._name_or_path, "total": n_tot, "precision": PRECISION_EFECTIVA}
+    CFG["parametros_modelo"] = n_tot
+  Celda 28:
+    CFG["params_modelo"] = PARAMS_MODELO
+  Constante 495114112 en celdas de código: False.
+  Texto 495.114.112 en markdown: False (se reemplazó por "medidos al cargar").
+  Prueba runtime con modelo falso de 123 parámetros:
+    Modelo real: fake/qwen-test | parametros: 123 | precision: fp32 | 4-bit: False
+    PARAMS_MODELO global: {'id': 'fake/qwen-test', 'total': 123, 'precision': 'fp32'}
+    CFG["parametros_modelo"]: 123
+  Resultado: V8 PASA; el número real se imprime al cargar el modelo en la corrida
+  de Colab/RTX y se escribe en configuracion.json.
+
+Tareas: openspec instructions apply -> total 70, complete 34, remaining 36.
+No se ejecutó entrenamiento ni generación; el notebook sigue pendiente de la
+corrida real en Colab T4 y/o RTX 4060.
