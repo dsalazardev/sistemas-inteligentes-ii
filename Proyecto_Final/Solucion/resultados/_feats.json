@@ -1,0 +1,1307 @@
+[
+ {
+  "id": "R001",
+  "cond": "zero_shot",
+  "wps_o": 31.0,
+  "wps_s": 28.3,
+  "ratio": 0.91,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [],
+  "n_frases_o": 3,
+  "n_frases_s": 3,
+  "corta": false
+ },
+ {
+  "id": "R002",
+  "cond": "zero_shot",
+  "wps_o": 22.2,
+  "wps_s": 18.0,
+  "ratio": 0.81,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [
+   "También"
+  ],
+  "caps_extra": [
+   "Por"
+  ],
+  "n_frases_o": 4,
+  "n_frases_s": 4,
+  "corta": false
+ },
+ {
+  "id": "R003",
+  "cond": "few_shot",
+  "wps_o": 26.5,
+  "wps_s": 22.0,
+  "ratio": 0.83,
+  "nums_o": [
+   "100"
+  ],
+  "nums_s": [
+   "100"
+  ],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [],
+  "n_frases_o": 2,
+  "n_frases_s": 2,
+  "corta": false
+ },
+ {
+  "id": "R004",
+  "cond": "zero_shot",
+  "wps_o": 26.5,
+  "wps_s": 17.5,
+  "ratio": 0.66,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [
+   "Clero",
+   "Congregación",
+   "Estas"
+  ],
+  "caps_extra": [
+   "Papa",
+   "También"
+  ],
+  "n_frases_o": 2,
+  "n_frases_s": 2,
+  "corta": false
+ },
+ {
+  "id": "R005",
+  "cond": "lora_r16",
+  "wps_o": 21.0,
+  "wps_s": 10.8,
+  "ratio": 1.02,
+  "nums_o": [
+   "89"
+  ],
+  "nums_s": [
+   "89"
+  ],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Murió",
+   "También"
+  ],
+  "n_frases_o": 2,
+  "n_frases_s": 4,
+  "corta": false
+ },
+ {
+  "id": "R006",
+  "cond": "referencia_gpt54",
+  "wps_o": 25.2,
+  "wps_s": 10.9,
+  "ratio": 1.08,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Dejó",
+   "Málaga",
+   "Pero"
+  ],
+  "n_frases_o": 4,
+  "n_frases_s": 10,
+  "corta": false
+ },
+ {
+  "id": "R007",
+  "cond": "lora_r16",
+  "wps_o": 25.5,
+  "wps_s": 16.7,
+  "ratio": 0.98,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [],
+  "n_frases_o": 2,
+  "n_frases_s": 3,
+  "corta": false
+ },
+ {
+  "id": "R008",
+  "cond": "lora_r16",
+  "wps_o": 26.5,
+  "wps_s": 12.0,
+  "ratio": 1.13,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Entre",
+   "También"
+  ],
+  "n_frases_o": 2,
+  "n_frases_s": 5,
+  "corta": false
+ },
+ {
+  "id": "R009",
+  "cond": "lora_r8",
+  "wps_o": 21.0,
+  "wps_s": 11.0,
+  "ratio": 1.05,
+  "nums_o": [
+   "89"
+  ],
+  "nums_s": [
+   "89"
+  ],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Murió",
+   "También"
+  ],
+  "n_frases_o": 2,
+  "n_frases_s": 4,
+  "corta": false
+ },
+ {
+  "id": "R010",
+  "cond": "lora_r8",
+  "wps_o": 23.8,
+  "wps_s": 14.0,
+  "ratio": 1.03,
+  "nums_o": [
+   "3",
+   "8",
+   "99.90"
+  ],
+  "nums_s": [
+   "3",
+   "8",
+   "99.90"
+  ],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Después",
+   "Está",
+   "También"
+  ],
+  "n_frases_o": 4,
+  "n_frases_s": 7,
+  "corta": false
+ },
+ {
+  "id": "R011",
+  "cond": "few_shot",
+  "wps_o": 26.5,
+  "wps_s": 21.0,
+  "ratio": 0.79,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [
+   "Clero",
+   "Congregación"
+  ],
+  "caps_extra": [],
+  "n_frases_o": 2,
+  "n_frases_s": 2,
+  "corta": false
+ },
+ {
+  "id": "R012",
+  "cond": "zero_shot",
+  "wps_o": 25.2,
+  "wps_s": 23.7,
+  "ratio": 0.7,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [
+   "Osetkowski",
+   "Perry",
+   "Taylor"
+  ],
+  "caps_extra": [
+   "Finalmente"
+  ],
+  "n_frases_o": 4,
+  "n_frases_s": 3,
+  "corta": false
+ },
+ {
+  "id": "R013",
+  "cond": "few_shot",
+  "wps_o": 25.5,
+  "wps_s": 25.0,
+  "ratio": 0.98,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [],
+  "n_frases_o": 2,
+  "n_frases_s": 2,
+  "corta": false
+ },
+ {
+  "id": "R014",
+  "cond": "lora_r16",
+  "wps_o": 31.0,
+  "wps_s": 16.5,
+  "ratio": 1.06,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Entonces",
+   "Otras",
+   "Usando"
+  ],
+  "n_frases_o": 3,
+  "n_frases_s": 6,
+  "corta": false
+ },
+ {
+  "id": "R015",
+  "cond": "lora_r8",
+  "wps_o": 25.2,
+  "wps_s": 14.4,
+  "ratio": 1.0,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Pero"
+  ],
+  "n_frases_o": 4,
+  "n_frases_s": 7,
+  "corta": false
+ },
+ {
+  "id": "R016",
+  "cond": "lora_r8",
+  "wps_o": 29.3,
+  "wps_s": 14.4,
+  "ratio": 0.98,
+  "nums_o": [
+   "2012."
+  ],
+  "nums_s": [
+   "2012."
+  ],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Además",
+   "Esta",
+   "Están",
+   "También"
+  ],
+  "n_frases_o": 6,
+  "n_frases_s": 12,
+  "corta": false
+ },
+ {
+  "id": "R017",
+  "cond": "lora_r16",
+  "wps_o": 22.2,
+  "wps_s": 23.0,
+  "ratio": 1.03,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [],
+  "n_frases_o": 4,
+  "n_frases_s": 4,
+  "corta": false
+ },
+ {
+  "id": "R018",
+  "cond": "few_shot",
+  "wps_o": 22.2,
+  "wps_s": 22.0,
+  "ratio": 0.99,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [],
+  "n_frases_o": 4,
+  "n_frases_s": 4,
+  "corta": false
+ },
+ {
+  "id": "R019",
+  "cond": "zero_shot",
+  "wps_o": 28.3,
+  "wps_s": 22.7,
+  "ratio": 0.8,
+  "nums_o": [
+   "1.000"
+  ],
+  "nums_s": [
+   "1.000"
+  ],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [
+   "Entre",
+   "Gobernadores",
+   "Javier",
+   "Milei",
+   "También"
+  ],
+  "caps_extra": [
+   "Además",
+   "Los"
+  ],
+  "n_frases_o": 3,
+  "n_frases_s": 3,
+  "corta": false
+ },
+ {
+  "id": "R020",
+  "cond": "referencia_gpt54",
+  "wps_o": 31.0,
+  "wps_s": 13.3,
+  "ratio": 1.0,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Entonces",
+   "Otras"
+  ],
+  "n_frases_o": 3,
+  "n_frases_s": 7,
+  "corta": false
+ },
+ {
+  "id": "R021",
+  "cond": "lora_r16",
+  "wps_o": 28.3,
+  "wps_s": 16.4,
+  "ratio": 0.96,
+  "nums_o": [
+   "1.000"
+  ],
+  "nums_s": [
+   "1.000"
+  ],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [
+   "Entre"
+  ],
+  "caps_extra": [
+   "Empresarios",
+   "Esto",
+   "Una"
+  ],
+  "n_frases_o": 3,
+  "n_frases_s": 5,
+  "corta": false
+ },
+ {
+  "id": "R022",
+  "cond": "referencia_gpt54",
+  "wps_o": 29.3,
+  "wps_s": 17.2,
+  "ratio": 0.98,
+  "nums_o": [
+   "2012."
+  ],
+  "nums_s": [
+   "2012."
+  ],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Esta",
+   "Estas",
+   "También"
+  ],
+  "n_frases_o": 6,
+  "n_frases_s": 10,
+  "corta": false
+ },
+ {
+  "id": "R023",
+  "cond": "referencia_gpt54",
+  "wps_o": 25.5,
+  "wps_s": 13.2,
+  "ratio": 1.29,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Allí",
+   "Está",
+   "Para"
+  ],
+  "n_frases_o": 2,
+  "n_frases_s": 5,
+  "corta": false
+ },
+ {
+  "id": "R024",
+  "cond": "lora_r16",
+  "wps_o": 23.8,
+  "wps_s": 14.4,
+  "ratio": 1.06,
+  "nums_o": [
+   "3",
+   "8",
+   "99.90"
+  ],
+  "nums_s": [
+   "3",
+   "8",
+   "99.90"
+  ],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Está",
+   "También"
+  ],
+  "n_frases_o": 4,
+  "n_frases_s": 7,
+  "corta": false
+ },
+ {
+  "id": "R025",
+  "cond": "zero_shot",
+  "wps_o": 31.3,
+  "wps_s": 21.8,
+  "ratio": 0.93,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [
+   "Aspides",
+   "Operación"
+  ],
+  "caps_extra": [
+   "Esta",
+   "Hutí",
+   "Milicia",
+   "Sin"
+  ],
+  "n_frases_o": 3,
+  "n_frases_s": 4,
+  "corta": false
+ },
+ {
+  "id": "R026",
+  "cond": "few_shot",
+  "wps_o": 23.8,
+  "wps_s": 18.0,
+  "ratio": 0.95,
+  "nums_o": [
+   "3",
+   "8",
+   "99.90"
+  ],
+  "nums_s": [
+   "3",
+   "8",
+   "99.90"
+  ],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [
+   "Tiene"
+  ],
+  "caps_extra": [
+   "Además",
+   "Está"
+  ],
+  "n_frases_o": 4,
+  "n_frases_s": 5,
+  "corta": false
+ },
+ {
+  "id": "R027",
+  "cond": "zero_shot",
+  "wps_o": 29.3,
+  "wps_s": 26.0,
+  "ratio": 0.89,
+  "nums_o": [
+   "2012."
+  ],
+  "nums_s": [],
+  "nums_faltan": [
+   "2012."
+  ],
+  "nums_extra": [],
+  "caps_faltan": [
+   "Entre"
+  ],
+  "caps_extra": [
+   "Además",
+   "Algunas",
+   "Esta"
+  ],
+  "n_frases_o": 6,
+  "n_frases_s": 6,
+  "corta": false
+ },
+ {
+  "id": "R028",
+  "cond": "lora_r8",
+  "wps_o": 31.3,
+  "wps_s": 13.9,
+  "ratio": 1.03,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Aun",
+   "Esta",
+   "Los",
+   "También"
+  ],
+  "n_frases_o": 3,
+  "n_frases_s": 7,
+  "corta": false
+ },
+ {
+  "id": "R029",
+  "cond": "referencia_gpt54",
+  "wps_o": 22.2,
+  "wps_s": 21.2,
+  "ratio": 0.96,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Durante"
+  ],
+  "n_frases_o": 4,
+  "n_frases_s": 4,
+  "corta": false
+ },
+ {
+  "id": "R030",
+  "cond": "zero_shot",
+  "wps_o": 25.5,
+  "wps_s": 15.0,
+  "ratio": 0.88,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "También"
+  ],
+  "n_frases_o": 2,
+  "n_frases_s": 3,
+  "corta": false
+ },
+ {
+  "id": "R031",
+  "cond": "few_shot",
+  "wps_o": 31.3,
+  "wps_s": 27.0,
+  "ratio": 0.86,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [
+   "Aspides",
+   "Operación"
+  ],
+  "caps_extra": [
+   "Esta",
+   "Hutí",
+   "Milicia"
+  ],
+  "n_frases_o": 3,
+  "n_frases_s": 3,
+  "corta": false
+ },
+ {
+  "id": "R032",
+  "cond": "few_shot",
+  "wps_o": 29.3,
+  "wps_s": 24.8,
+  "ratio": 0.85,
+  "nums_o": [
+   "2012."
+  ],
+  "nums_s": [
+   "2012."
+  ],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [
+   "Entre"
+  ],
+  "caps_extra": [
+   "Además",
+   "Esta"
+  ],
+  "n_frases_o": 6,
+  "n_frases_s": 6,
+  "corta": false
+ },
+ {
+  "id": "R033",
+  "cond": "referencia_gpt54",
+  "wps_o": 26.0,
+  "wps_s": 13.8,
+  "ratio": 1.06,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Muchas",
+   "Por"
+  ],
+  "n_frases_o": 2,
+  "n_frases_s": 4,
+  "corta": false
+ },
+ {
+  "id": "R034",
+  "cond": "zero_shot",
+  "wps_o": 23.8,
+  "wps_s": 23.0,
+  "ratio": 0.97,
+  "nums_o": [
+   "3",
+   "8",
+   "99.90"
+  ],
+  "nums_s": [
+   "3",
+   "8",
+   "99.90"
+  ],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Finalmente"
+  ],
+  "n_frases_o": 4,
+  "n_frases_s": 4,
+  "corta": false
+ },
+ {
+  "id": "R035",
+  "cond": "few_shot",
+  "wps_o": 21.0,
+  "wps_s": 21.0,
+  "ratio": 1.0,
+  "nums_o": [
+   "89"
+  ],
+  "nums_s": [
+   "89"
+  ],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [],
+  "n_frases_o": 2,
+  "n_frases_s": 2,
+  "corta": false
+ },
+ {
+  "id": "R036",
+  "cond": "lora_r8",
+  "wps_o": 25.5,
+  "wps_s": 12.2,
+  "ratio": 0.96,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Allí",
+   "Esto"
+  ],
+  "n_frases_o": 2,
+  "n_frases_s": 4,
+  "corta": false
+ },
+ {
+  "id": "R037",
+  "cond": "lora_r16",
+  "wps_o": 25.2,
+  "wps_s": 10.4,
+  "ratio": 0.93,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Así",
+   "Pero"
+  ],
+  "n_frases_o": 4,
+  "n_frases_s": 9,
+  "corta": false
+ },
+ {
+  "id": "R038",
+  "cond": "few_shot",
+  "wps_o": 28.3,
+  "wps_s": 29.0,
+  "ratio": 1.02,
+  "nums_o": [
+   "1.000"
+  ],
+  "nums_s": [
+   "1.000"
+  ],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [
+   "Entre",
+   "Gobernadores"
+  ],
+  "caps_extra": [
+   "Algunas",
+   "Los"
+  ],
+  "n_frases_o": 3,
+  "n_frases_s": 3,
+  "corta": false
+ },
+ {
+  "id": "R039",
+  "cond": "lora_r8",
+  "wps_o": 26.5,
+  "wps_s": 14.2,
+  "ratio": 1.08,
+  "nums_o": [
+   "100"
+  ],
+  "nums_s": [
+   "100"
+  ],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Incluye",
+   "Por"
+  ],
+  "n_frases_o": 2,
+  "n_frases_s": 4,
+  "corta": false
+ },
+ {
+  "id": "R040",
+  "cond": "referencia_gpt54",
+  "wps_o": 31.3,
+  "wps_s": 12.0,
+  "ratio": 1.02,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Aún",
+   "Será",
+   "Usará"
+  ],
+  "n_frases_o": 3,
+  "n_frases_s": 8,
+  "corta": false
+ },
+ {
+  "id": "R041",
+  "cond": "referencia_gpt54",
+  "wps_o": 28.3,
+  "wps_s": 13.1,
+  "ratio": 1.08,
+  "nums_o": [
+   "1.000"
+  ],
+  "nums_s": [
+   "1.000"
+  ],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [
+   "Entre"
+  ],
+  "caps_extra": [
+   "Además",
+   "Empresarios",
+   "Estado",
+   "Quieren",
+   "Una"
+  ],
+  "n_frases_o": 3,
+  "n_frases_s": 7,
+  "corta": false
+ },
+ {
+  "id": "R042",
+  "cond": "few_shot",
+  "wps_o": 31.0,
+  "wps_s": 28.3,
+  "ratio": 0.91,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Este"
+  ],
+  "n_frases_o": 3,
+  "n_frases_s": 3,
+  "corta": false
+ },
+ {
+  "id": "R043",
+  "cond": "few_shot",
+  "wps_o": 26.0,
+  "wps_s": 15.0,
+  "ratio": 0.87,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [
+   "Además"
+  ],
+  "caps_extra": [
+   "Esto",
+   "Por"
+  ],
+  "n_frases_o": 2,
+  "n_frases_s": 3,
+  "corta": false
+ },
+ {
+  "id": "R044",
+  "cond": "lora_r8",
+  "wps_o": 31.0,
+  "wps_s": 15.5,
+  "ratio": 1.0,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Entonces",
+   "Otros",
+   "Usa"
+  ],
+  "n_frases_o": 3,
+  "n_frases_s": 6,
+  "corta": false
+ },
+ {
+  "id": "R045",
+  "cond": "lora_r8",
+  "wps_o": 26.5,
+  "wps_s": 13.0,
+  "ratio": 0.98,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Entre",
+   "También"
+  ],
+  "n_frases_o": 2,
+  "n_frases_s": 4,
+  "corta": false
+ },
+ {
+  "id": "R046",
+  "cond": "referencia_gpt54",
+  "wps_o": 26.5,
+  "wps_s": 11.6,
+  "ratio": 1.09,
+  "nums_o": [
+   "100"
+  ],
+  "nums_s": [
+   "100"
+  ],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Algunas",
+   "Otras",
+   "Por"
+  ],
+  "n_frases_o": 2,
+  "n_frases_s": 5,
+  "corta": false
+ },
+ {
+  "id": "R047",
+  "cond": "zero_shot",
+  "wps_o": 26.5,
+  "wps_s": 18.0,
+  "ratio": 0.68,
+  "nums_o": [
+   "100"
+  ],
+  "nums_s": [],
+  "nums_faltan": [
+   "100"
+  ],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [],
+  "n_frases_o": 2,
+  "n_frases_s": 2,
+  "corta": false
+ },
+ {
+  "id": "R048",
+  "cond": "lora_r16",
+  "wps_o": 26.0,
+  "wps_s": 12.2,
+  "ratio": 1.17,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [
+   "Además"
+  ],
+  "caps_extra": [
+   "Las",
+   "Por",
+   "También"
+  ],
+  "n_frases_o": 2,
+  "n_frases_s": 5,
+  "corta": false
+ },
+ {
+  "id": "R049",
+  "cond": "referencia_gpt54",
+  "wps_o": 26.5,
+  "wps_s": 13.2,
+  "ratio": 1.0,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Nombró",
+   "También"
+  ],
+  "n_frases_o": 2,
+  "n_frases_s": 4,
+  "corta": false
+ },
+ {
+  "id": "R050",
+  "cond": "zero_shot",
+  "wps_o": 21.0,
+  "wps_s": 17.0,
+  "ratio": 0.81,
+  "nums_o": [
+   "89"
+  ],
+  "nums_s": [
+   "89"
+  ],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [],
+  "n_frases_o": 2,
+  "n_frases_s": 2,
+  "corta": false
+ },
+ {
+  "id": "R051",
+  "cond": "lora_r8",
+  "wps_o": 26.0,
+  "wps_s": 10.7,
+  "ratio": 1.23,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [
+   "Además"
+  ],
+  "caps_extra": [
+   "Esto",
+   "Las",
+   "Por",
+   "También"
+  ],
+  "n_frases_o": 2,
+  "n_frases_s": 6,
+  "corta": false
+ },
+ {
+  "id": "R052",
+  "cond": "lora_r16",
+  "wps_o": 29.3,
+  "wps_s": 13.4,
+  "ratio": 0.99,
+  "nums_o": [
+   "2012."
+  ],
+  "nums_s": [
+   "2012."
+  ],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Esta",
+   "Están",
+   "También"
+  ],
+  "n_frases_o": 6,
+  "n_frases_s": 13,
+  "corta": false
+ },
+ {
+  "id": "R053",
+  "cond": "referencia_gpt54",
+  "wps_o": 23.8,
+  "wps_s": 12.2,
+  "ratio": 1.16,
+  "nums_o": [
+   "3",
+   "8",
+   "99.90"
+  ],
+  "nums_s": [
+   "3",
+   "8",
+   "99.90"
+  ],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Además",
+   "Cuando",
+   "Esto",
+   "Está",
+   "También"
+  ],
+  "n_frases_o": 4,
+  "n_frases_s": 9,
+  "corta": false
+ },
+ {
+  "id": "R054",
+  "cond": "zero_shot",
+  "wps_o": 26.0,
+  "wps_s": 12.0,
+  "ratio": 0.92,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [
+   "Además"
+  ],
+  "caps_extra": [
+   "Para",
+   "Puede",
+   "También"
+  ],
+  "n_frases_o": 2,
+  "n_frases_s": 4,
+  "corta": false
+ },
+ {
+  "id": "R055",
+  "cond": "lora_r8",
+  "wps_o": 22.2,
+  "wps_s": 22.2,
+  "ratio": 1.0,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [],
+  "n_frases_o": 4,
+  "n_frases_s": 4,
+  "corta": false
+ },
+ {
+  "id": "R056",
+  "cond": "lora_r8",
+  "wps_o": 28.3,
+  "wps_s": 17.4,
+  "ratio": 1.02,
+  "nums_o": [
+   "1.000"
+  ],
+  "nums_s": [
+   "1.000"
+  ],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [
+   "Entre"
+  ],
+  "caps_extra": [
+   "Empresarios",
+   "Esta",
+   "Una"
+  ],
+  "n_frases_o": 3,
+  "n_frases_s": 5,
+  "corta": false
+ },
+ {
+  "id": "R057",
+  "cond": "referencia_gpt54",
+  "wps_o": 21.0,
+  "wps_s": 10.8,
+  "ratio": 1.02,
+  "nums_o": [
+   "89"
+  ],
+  "nums_s": [
+   "89"
+  ],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [
+   "Fue"
+  ],
+  "caps_extra": [
+   "Era",
+   "También",
+   "Tuvo"
+  ],
+  "n_frases_o": 2,
+  "n_frases_s": 4,
+  "corta": false
+ },
+ {
+  "id": "R058",
+  "cond": "lora_r16",
+  "wps_o": 31.3,
+  "wps_s": 11.0,
+  "ratio": 1.17,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Además",
+   "Aun",
+   "Esta",
+   "También"
+  ],
+  "n_frases_o": 3,
+  "n_frases_s": 10,
+  "corta": false
+ },
+ {
+  "id": "R059",
+  "cond": "few_shot",
+  "wps_o": 25.2,
+  "wps_s": 25.0,
+  "ratio": 0.74,
+  "nums_o": [],
+  "nums_s": [],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [
+   "Osetkowski",
+   "Perry",
+   "Taylor"
+  ],
+  "caps_extra": [
+   "Finalmente"
+  ],
+  "n_frases_o": 4,
+  "n_frases_s": 3,
+  "corta": false
+ },
+ {
+  "id": "R060",
+  "cond": "lora_r16",
+  "wps_o": 26.5,
+  "wps_s": 13.8,
+  "ratio": 1.04,
+  "nums_o": [
+   "100"
+  ],
+  "nums_s": [
+   "100"
+  ],
+  "nums_faltan": [],
+  "nums_extra": [],
+  "caps_faltan": [],
+  "caps_extra": [
+   "Así",
+   "Entre"
+  ],
+  "n_frases_o": 2,
+  "n_frases_s": 4,
+  "corta": false
+ }
+]
