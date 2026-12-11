@@ -1,0 +1,57 @@
+CORRIDA RTX 4060 — ARTEFACTOS PENDIENTES DE COPIAR
+Fecha de esta nota: 2026-12-10
+Máquina donde se escribe: portátil (Windows), carpeta del proyecto.
+
+QUÉ FALTA
+---------
+En este portátil no están los artefactos de la corrida de la RTX 4060. Al
+2026-12-10 se buscaron, sin éxito, en todo el árbol del proyecto:
+
+  - generaciones_zero_shot.csv
+  - generaciones_few_shot.csv
+  - control_batch.json
+  - configuracion.json / entorno.json de esa corrida
+  - corridas_entornos.csv (si existía)
+  - adaptadores/lora_r8 y adaptadores/lora_r16
+  - figuras de las curvas de esa corrida
+
+La carpeta resultados/ de este portátil está vacía. Por eso no se copió ni se
+borró nada: no había nada que preservar aquí.
+
+POR QUÉ NO BLOQUEA
+------------------
+Los archivos viven en el PC de escritorio con la RTX 4060, no en este equipo.
+La revisión y los cambios para la T4 no dependen de ellos. Esta carpeta queda
+creada como destino para cuando se copien; no se debe declarar la corrida de
+la 4060 como preservada hasta que los archivos estén realmente aquí.
+
+QUÉ DEBE COPIARSE DESDE EL PC DE LA RTX 4060
+--------------------------------------------
+Copiar en esta carpeta, conservando nombres:
+
+  resultados/generaciones_zero_shot.csv
+  resultados/generaciones_few_shot.csv
+  resultados/control_batch.json
+  resultados/configuracion.json
+  resultados/entorno.json
+  resultados/corridas_entornos.csv        (si existe)
+  figuras/                                (curvas y comparativas)
+  adaptadores/lora_r8/                    (adaptador + tokenizer)
+  adaptadores/lora_r16/                   (adaptador + tokenizer)
+
+Nota de procedencia que debe acompañar la copia: la corrida de la RTX 4060
+se detuvo en el 67 % de la configuración r=8 por desbordamiento de VRAM. No
+fue una corrida completa de las cuatro condiciones. Al copiar, añadir un
+archivo de texto con esa nota y la fecha real de la corrida.
+
+QUÉ NO HACER
+------------
+- No borrar los artefactos del PC de la RTX 4060.
+- No presentar esta carpeta como si ya contuviera la corrida.
+- No mezclar estos archivos con la corrida de la T4: la tabla
+  resultados/corridas_entornos.csv debe distinguir GPU, VRAM y precisión.
+
+ESTADO
+------
+Pendiente de copia manual desde el otro equipo. Degradado a opcional en la
+revisión T4; no impide aplicar los cambios del notebook ni ejecutar la T4.

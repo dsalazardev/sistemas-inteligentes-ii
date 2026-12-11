@@ -142,7 +142,7 @@ Procedimiento:
 
 ### D8 — Calibración de lote y presupuesto de tiempo
 
-El notebook calibra el lote de entrenamiento con candidatos 2, 4 y 8 durante 10 pasos, y elige el mayor que termina sin OOM y deja al menos 1 GiB libre. El lote efectivo se mantiene en 8: si el micro-lote es 4, se usa acumulación 2; si es 2, acumulación 4. Las dos configuraciones LoRA usan el mismo micro-lote, la misma acumulación y el mismo lote efectivo.
+El notebook calibra el lote de entrenamiento con candidatos 2, 4 y 8: prueba un lote por candidato y elige el mayor que termina sin OOM y deja el margen de VRAM configurado (10 % del total, mínimo 1 GiB). El lote efectivo se mantiene en 8: si el micro-lote es 4, se usa acumulación 2; si es 2, acumulación 4. Las dos configuraciones LoRA usan el mismo micro-lote, la misma acumulación y el mismo lote efectivo.
 
 Presupuesto objetivo, a medir y reportar:
 
@@ -152,7 +152,7 @@ Presupuesto objetivo, a medir y reportar:
 
 La generación por lotes usa padding izquierdo, `attention_mask` y decodificación solo de los tokens nuevos. La verificación de lote **no exige igualdad bit a bit**: con padding y precisión reducida (4-bit, fp16 o bf16) la divergencia numérica es esperada y un empate en greedy puede cambiar la continuación. Se exige ausencia de degeneración (salidas vacías o divergencia media de más de 25 palabras) y se reporta la tasa de coincidencia en `resultados/control_batch.json`. Las cuatro condiciones usan el mismo `BATCH_GEN`, de modo que la comparación entre ellas es consistente; la invariancia al tamaño de lote no se asume.
 
-El micro-lote se calibra por entorno (T4 fp16, RTX 4060 bf16, 4-bit si se fuerza) y la tabla `resultados/corridas_entornos.csv` registra corrida, GPU, VRAM, precisión, train/val usados, segundos por época y estado. Si se corre en dos máquinas, se añaden filas y se conserva la comparación; no se mezclan cifras de entornos distintos sin declararlo.
+El micro-lote se calibra por entorno (T4 fp32_amp, RTX 4060 bf16, 4-bit si se fuerza) y la tabla `resultados/corridas_entornos.csv` registra corrida, GPU, VRAM, precisión, train/val usados, segundos por época y estado. Si se corre en dos máquinas, se añaden filas y se conserva la comparación; no se mezclan cifras de entornos distintos sin declararlo.
 
 ### D9 — Precisión por entorno y modo de humo en CPU
 
@@ -160,14 +160,18 @@ El micro-lote se calibra por entorno (T4 fp16, RTX 4060 bf16, 4-bit si se fuerza
 
 - **CPU:** `fp32`, sin `bitsandbytes`, sin `prepare_model_for_kbit_training`; `MODO_HUMO` acotado (32 train / 8 val / 12 test, 1 época, lote 1, `max_len=128`, `max_new_tokens=64`). Si el modelo no cabe en RAM, se captura el error y se explica que la corrida completa requiere GPU.
 - **GPU con <5 GB:** `4bit` con `BitsAndBytesConfig` nf4 y `prepare_model_for_kbit_training`; `bitsandbytes` solo se importa en esta rama.
-- **GPU con bf16 (RTX 4060, Ada):** `bf16`, sin `bitsandbytes`, sin `prepare_model_for_kbit_training`.
-- **GPU sin bf16 (T4, Turing):** `fp16`, sin `bitsandbytes`, sin `prepare_model_for_kbit_training`.
+- **GPU Ampere o superior (RTX 4060, Ada, capability ≥ 8.0):** `bf16`, sin `bitsandbytes`, sin `prepare_model_for_kbit_training`.
+- **GPU Turing (T4, capability 7.5):** `fp32_amp`: pesos fp32 + autocast fp16 + `GradScaler`. Sin `bitsandbytes`, sin `prepare_model_for_kbit_training`.
 
-`USAR_4BIT = PRECISION_EFECTIVA == "4bit"` se conserva para las celdas que lo consultan. La celda 3 escribe `entorno.json` con plataforma, GPU, VRAM, precisión efectiva y si se usó `bitsandbytes`. `cargar_base` mide el número real de parámetros (`PARAMS_MODELO`) y lo escribe en `configuracion.json`; no se usa una constante. El autocast usa `AMP_DTYPE` (bf16 en Ada, fp16 en T4/4-bit) y `GradScaler` solo se habilita para fp16/4-bit; en bf16 no se escala el gradiente.
+La decisión usa `torch.cuda.get_device_capability()`: `_bf16_nativo()` exige `major >= 8`. **No se usa `torch.cuda.is_bf16_supported()`** porque su valor por defecto incluye emulación (`including_emulation=True`) y devuelve `True` en Turing. Esa fue la causa de que una corrida previa en T4 guardara `precision_efectiva: bf16` y trabajara con bf16 emulado, que no es nativo y es más lento. La T4 es 7.5 y, por tanto, cae en `fp32_amp`.
 
-Por qué: para Qwen2.5-0.5B, fp16 ocupa ~1 GB y cabe en la T4 y en la RTX 4060. La cuantización 4-bit deja de ser la vía principal y pasa a ser una opción explícita para VRAM muy baja. `bitsandbytes` en Windows es problemático, así que la ruta bf16 de Ada lo evita.
+`USAR_4BIT = PRECISION_EFECTIVA == "4bit"` se conserva para las celdas que lo consultan. La celda 3 escribe `entorno.json` con plataforma, GPU, VRAM, `capability` como `"major.minor"`, `bf16_nativo`, precisión efectiva y si se usó `bitsandbytes`. `cargar_base` mide el número real de parámetros (`PARAMS_MODELO`) y lo escribe en `configuracion.json`; no se usa una constante como medición. La referencia de cordura es **494.032.768** y se avisa si el valor medido difiere más de un 1 %, pero lo que se guarda es siempre el medido.
 
-**Trade-off:** fp16/bf16 usan más VRAM que 4-bit, pero simplifican el entorno y evitan `bitsandbytes`; el 4-bit se reserva para <5 GB o para una comparación explícita. La corrida que cuenta se hace en la GPU; CPU solo verifica el flujo.
+Política de AMP: `usar_amp = DEVICE == "cuda" and PRECISION_EFECTIVA in ("fp32_amp", "fp16", "bf16")`; `usar_scaler = usar_amp and PRECISION_EFECTIVA != "bf16"`. `4bit` y `fp32` no usan autocast; `bf16` usa autocast sin scaler; `fp32_amp` y `fp16` usan autocast fp16 con scaler. Después de `scaler.scale(loss).backward()` se comprueba `torch.isfinite(loss)` y se detiene con `RuntimeError` si no es finita. La calibración de VRAM usa `margen_gb = max(1.0, 0.10 * total_gb)`.
+
+Por qué: para Qwen2.5-0.5B, fp32 ocupa ~2 GB y cabe en la T4; el autocast fp16 reduce el costo de las operaciones sin mantener pesos fp16, que en Turing son más inestables. La cuantización 4-bit deja de ser la vía principal y pasa a ser una opción explícita para VRAM muy baja. `bitsandbytes` en Windows es problemático, así que la ruta bf16 de Ada lo evita.
+
+**Trade-off:** `fp32_amp` usa más VRAM que fp16/bf16 puros, pero conserva la estabilidad de los pesos fp32 en Turing; bf16 es la ruta nativa de Ada. El 4-bit se reserva para <5 GB o para una comparación explícita. La corrida que cuenta se hace en la GPU; CPU solo verifica el flujo.
 
 ### D10 — Bucle de entrenamiento: conservar lo probado y añadir control
 
@@ -271,7 +275,7 @@ Mapa directo criterio → sección del notebook → sección del informe:
 | Épocas | 3 (1 en humo) | Notebook §4/§5, informe §4 |
 | Optimizador y lr | AdamW, 2e-4, warmup 10 %, clip 1,0 | Notebook §4, informe §4 |
 | Tamaño de lote | micro-lote calibrado por entorno y lote efectivo 8 | Notebook §4, informe §4 |
-| Técnica | LoRA bf16 en RTX 4060, fp16 en T4, 4bit solo si se fuerza o <5 GB; fp32 en CPU | Notebook §0/§4, informe §4 |
+| Técnica | LoRA bf16 en RTX 4060, fp32_amp en T4 (pesos fp32 + autocast fp16), 4bit solo si se fuerza o <5 GB; fp32 en CPU | Notebook §0/§4, informe §4 |
 | Hardware | Colab T4 16 GB o RTX 4060 8 GB; CPU para humo | Notebook §0, informe §4 |
 | Tiempo de entrenamiento | medido por configuración y entorno | Notebook §4/§5, informe §4 |
 | Semilla | 42 | Notebook §0, informe §4 |
@@ -283,7 +287,7 @@ Los valores que aún no se han medido se escriben como "por medir" en la ficha y
 Se guardan en `Proyecto_Final/Solucion/resultados/` (o en Drive, si se monta):
 
 - `auditoria_dataset.csv`, `longitud_cobertura.csv`, `resumen_particiones.json`, `particiones.csv` (conteos reales), `muestras.csv`.
-- `entorno.json` con plataforma, GPU, VRAM, precisión efectiva y uso de bitsandbytes.
+- `entorno.json` con plataforma, GPU, VRAM, `capability` (`"major.minor"`), `bf16_nativo`, precisión efectiva y uso de bitsandbytes.
 - `configuracion.json` con los 11 datos, el entorno, `PARAMS_MODELO`, la longitud y las rutas.
 - `metricas_por_texto.csv` (300 × 5 filas: cuatro condiciones + referencia GPT-5.4), `resumen_condiciones.csv`, `bootstrap.csv`.
 - `curvas_entrenamiento.csv` y figuras `fig_*.png`.
@@ -309,12 +313,12 @@ La reproducibilidad se verifica así: el modo de humo se repite desde cero; las 
 - **El sesgo de autoevaluación del dataset (generador = juez) infla `meaning_score` y `accessibility_delta`** → Se declara; se usan como silver, no como gold; la fidelidad se mide con la métrica propia y la rúbrica humana ciega, que incluye la referencia GPT-5.4 como una fila más.
 - **El conjunto de prueba queda sesgado hacia referencias GPT-5.4 de calidad alta** → Se declara; la auditoría muestra los 13 pares excluidos y el informe discute el efecto del sesgo de autoevaluación sobre la conclusión.
 - **`source_hash` repetido impide los tamaños exactos** → Se parte por grupo y se reportan los tamaños reales con una tolerancia del 2 %; nunca se rompe la separación por grupo para cuadrar el número.
-- **La T4 se queda sin VRAM al aumentar `MAX_LEN` o el lote** → Calibración de lote, `MAX_LEN` con tope 640, reducción de micro-lote con acumulación para mantener el lote efectivo 8, y `gradient_checkpointing` solo si hace falta.
+- **La T4 se queda sin VRAM al aumentar `MAX_LEN` o el lote** → Calibración de lote con margen del 10 % (mínimo 1 GiB), `MAX_LEN=768` como tope del experimento, reducción de micro-lote con acumulación para mantener el lote efectivo 8, y `gradient_checkpointing` solo si hace falta.
 - **Colab se desconecta a mitad de la corrida** → Checkpoint por condición, guardado en Drive/local, reanudación sin repetir lo hecho; la segunda configuración puede correr en otra sesión.
 - **La generación tarda más de lo presupuestado** → Lotes de 8–16, 300 textos, 60 filas de rúbrica (48 de modelo + 12 GPT-5.4); se mide y se reporta; no se reduce la muestra en silencio.
-- **El entrenamiento no es determinista bit a bit (4-bit, fp16 o bf16)** → Se usa semilla 42 y decodificación greedy; se declara una sola corrida y se evita afirmar determinismo exacto.
+- **El entrenamiento no es determinista bit a bit (4-bit, fp16, fp32_amp o bf16)** → Se usa semilla 42 y decodificación greedy; se declara una sola corrida y se evita afirmar determinismo exacto.
 - **El tope de 768 deja fuera el 7,99 % de los pares** → Se declara en `resumen_particiones.json` y en el informe; no se sube el tope sin medir VRAM/tiempo ni se oculta el porcentaje.
-- **T4 y RTX 4060 usan precisiones distintas (fp16 vs bf16)** → La comparación de entornos se registra en `corridas_entornos.csv`; no se mezclan tiempos/VRAM sin declarar la precisión.
+- **T4 y RTX 4060 usan precisiones distintas (fp32_amp vs bf16)** → La comparación de entornos se registra en `corridas_entornos.csv`; no se mezclan tiempos/VRAM sin declarar la precisión.
 - **La rúbrica humana es subjetiva y de un solo evaluador** → Hoja ciega, anclajes, 60 filas, 12 categorías; se reporta como exploratoria y se declara la limitación; si hay varios evaluadores, se reporta acuerdo.
 - **El umbral 0,15 no separa los pares de referencia de las corrupciones** → Se calibra antes del test; si no separa de forma estable, no se usa como compuerta dura y se reporta `solape_contenido` continuo.
 - **El contador de sílabas y la métrica de fidelidad son heurísticos** → Se declaran sus límites y se triangula con la rúbrica humana y con la referencia GPT-5.4; no se presentan como estándares.

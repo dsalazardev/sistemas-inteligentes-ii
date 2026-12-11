@@ -1,0 +1,5 @@
+condicion,entrenamiento_seg,seg_por_texto,vram_gb,adaptador_mb,parametros_entrenables,complejidad
+zero_shot,0,1.241,,0.0,0,sin entrenamiento; solo prompt
+few_shot,0,1.561,,0.0,0,sin entrenamiento; prompt + 3 ejemplos
+lora_r8,1870,1.947,11.883,15.78,1081344,adaptador + base; carga PEFT
+lora_r16,1872,1.93,11.908,20.11,2162688,adaptador + base; carga PEFT

@@ -1,0 +1,6 @@
+condicion,salidas_vacias,copias_del_original,agrega_datos,no_conserva_datos,no_mantiene_contenido,ratio_fuera_rango
+few_shot,0,6,8,35,3,3
+lora_r16,0,0,15,10,0,0
+lora_r8,0,0,9,10,0,0
+referencia_gpt54,0,0,16,2,0,0
+zero_shot,0,0,14,49,5,5

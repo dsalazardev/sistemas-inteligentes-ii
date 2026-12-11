@@ -1,0 +1,2 @@
+corrida,entorno,GPU,VRAM,precision,train_usados,val_usados,s_epoca,estado
+Colab,Colab,Tesla T4,14.56,fp32_amp,4000,500,623.7,completa (r8 y r16)

@@ -1,0 +1,17 @@
+{
+  "pedido": {
+    "train": 4000,
+    "val": 500,
+    "test": 1000
+  },
+  "alcanzado": {
+    "train": 4000,
+    "val": 500,
+    "test": 1000
+  },
+  "descartados_por_longitud": {
+    "n": 1628,
+    "pct": 7.991
+  },
+  "motivo": "subir_max_len: ningun candidato <=768 alcanzo 95%; se elige 768 y se conserva 92.01% (p95=794.0)"
+}

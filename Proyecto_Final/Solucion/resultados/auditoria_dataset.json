@@ -1,0 +1,58 @@
+{
+  "dataset": "khaledmahmoud/spanish_simplification_20k",
+  "licencia": "Apache-2.0",
+  "sintetico": true,
+  "generador": "GPT-5.4",
+  "origen": "MarcOrfilaCarreras/spanish-news (10.2K articulos, 80 periodicos)",
+  "archivo": "data.jsonl",
+  "bytes": 49820854,
+  "sha256": "98b59b258379463c23a6521244a8b58056238bde4c4e20e5e5700d3357552fbd",
+  "filas": 20387,
+  "columnas_originales": 13,
+  "idioma_es": 20387,
+  "categorias": {
+    "economy": 1700,
+    "religion": 1700,
+    "sport": 1700,
+    "military": 1700,
+    "tech": 1700,
+    "politics": 1700,
+    "fashion": 1699,
+    "medicine": 1699,
+    "motor": 1698,
+    "alimentation": 1698,
+    "astronomy": 1697,
+    "play": 1696
+  },
+  "longitudes": {
+    "short": 6811,
+    "medium": 6789,
+    "long": 6787
+  },
+  "periodicos": 80,
+  "palabras_texto_mediana": 95.0,
+  "palabras_simplificado_mediana": 99.0,
+  "meaning_score": {
+    "count": 20387.0,
+    "mean": 99.47545004169324,
+    "std": 1.0280683316534176,
+    "min": 35.0,
+    "25%": 99.0,
+    "50%": 100.0,
+    "75%": 100.0,
+    "max": 100.0
+  },
+  "accessibility_delta": {
+    "count": 20387.0,
+    "mean": 14.144945308284692,
+    "std": 4.658465332604563,
+    "min": -14.0,
+    "25%": 11.0,
+    "50%": 14.0,
+    "75%": 17.0,
+    "max": 36.0
+  },
+  "source_hash_grupos": 10190,
+  "duplicados_texto_simplificado": 0,
+  "nota": "Referencia silver GPT-5.4; meaning_score y accessibility_delta son autoevaluaciones del mismo modelo (generador = juez)."
+}

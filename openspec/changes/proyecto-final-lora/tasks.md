@@ -100,10 +100,21 @@
 
 - [x] 11.1 Calcular la cobertura real de `MAX_LEN` sobre los 20.374 pares filtrados con el tokenizer de Qwen: p95=794; 768 conserva 18.746 (92,01 %); guardar `resultados/longitud_cobertura.csv` y declarar que no se alcanza el 95 % por el tope 768; V4
 - [x] 11.2 Construir las particiones después del filtro de longitud: 4.000/500/1.000 reales, sin intersección de `source_hash`; guardar `particiones.csv` y `resumen_particiones.json` con pedido, alcanzado, descartados y motivo; V5/V6
-- [x] 11.3 Implementar `PRECISION="auto"` y `entorno.json`: fp32 en CPU, bf16 en RTX 4060, fp16 en T4, 4bit solo si <5 GB o se fuerza; verificar los cuatro casos y que la celda 3 corre en CPU con `MODO_HUMO` sin bitsandbytes; V3/V7
+- [x] 11.3 Implementar `PRECISION="auto"` y `entorno.json`: fp32 en CPU, bf16 en RTX 4060 (capability ≥ 8.0), `fp32_amp` en T4 (Turing, 7.5), 4bit solo si <5 GB o se fuerza; verificar los casos y que la celda 3 corre en CPU con `MODO_HUMO` sin bitsandbytes; V3/V7
 - [x] 11.4 Medir el total de parámetros con `n_tot = sum(p.numel() for p in m.parameters())`, guardarlo en `PARAMS_MODELO` y escribirlo en `configuracion.json`; eliminar la constante 495114112 del código; V8
 - [x] 11.5 Añadir `respaldar()` opcional y la tabla `resultados/corridas_entornos.csv` con entorno, GPU, VRAM, precisión, train/val usados y segundos por época
 - [x] 11.6 Actualizar README (Colab y RTX 4060), markdown de las secciones 1 y 8, design D3/D7/D8/D9/D15/D16 y validaciones V1–V8; verificar que las 18 celdas compilan y `nbformat.validate` pasa
+
+## 12. Revisión T4: capacidad, fp32_amp y guardas (2026-12-10)
+
+- [x] 12.1 Sustituir la detección de bf16 por capacidad (`_capability()` / `_bf16_nativo()`, `major >= 8`); eliminar `is_bf16_supported()` de todo el notebook y devolver `fp32_amp` en Turing; V3/V4
+- [x] 12.2 Cargar pesos fp32 para `fp32_amp`, aplicar autocast fp16 con `GradScaler` y desactivar AMP en 4bit/fp32; añadir la guarda de pérdida no finita después del backward; V7
+- [x] 12.3 Cambiar el margen fijo de 1 GiB por `max(1.0, 0.10 * total_gb)` en la calibración de micro-lote; V7
+- [x] 12.4 Activar `MONTAR_DRIVE` por defecto en Colab y hacer que `respaldar()` copie `resultados/`, `figuras/` y `adaptadores/` sin romper la corrida
+- [x] 12.5 Añadir `capability` (`major.minor`) y `bf16_nativo` al banner, `entorno.json` y `configuracion.json`; mantener el conteo de parámetros medido y la referencia 494.032.768 con aviso >1 %
+- [x] 12.6 Crear `verificacion/corrida_rtx4060/LEEME.txt` con los artefactos que faltan y la nota de que la corrida se detuvo al 67 % de r=8 por VRAM; no bloquear la revisión T4
+- [x] 12.7 Documentar en README, design D9 y markdown de la sección 8 el criterio de capacidad, el bf16 emulado de la corrida previa y el `fp32_amp`; registrar V1–V7 en `validaciones_locales.txt`
+- [ ] 12.8 [COLAB] Ejecutar en T4 y confirmar en la salida real `Capability: 7.5`, `bf16 nativo: False`, `precision_efectiva: fp32_amp`, calibración sin OOM y respaldo en Drive
 
 ## Matriz de cobertura de los cinco criterios
 

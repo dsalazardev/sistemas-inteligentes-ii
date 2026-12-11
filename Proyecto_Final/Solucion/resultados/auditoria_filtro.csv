@@ -1,0 +1,13 @@
+bloque,regla,valor
+resumen,filas iniciales,20387.0
+resumen,filas descartadas,13.0
+resumen,filas finales,20374.0
+resumen,porcentaje descartado,0.0638
+regla,meaning_score < 90,6.0
+regla,accessibility_delta <= 0,7.0
+regla,duplicados exactos,0.0
+regla,campos vacios,0.0
+regla,union descartada,13.0
+sensibilidad,umbral 80,20377.0
+sensibilidad,umbral 90,20374.0
+sensibilidad,umbral 95,20330.0

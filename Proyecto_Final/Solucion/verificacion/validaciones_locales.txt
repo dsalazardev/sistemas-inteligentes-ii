@@ -396,3 +396,91 @@ V8. PARÁMETROS MEDIDOS:
 Tareas: openspec instructions apply -> total 70, complete 34, remaining 36.
 No se ejecutó entrenamiento ni generación; el notebook sigue pendiente de la
 corrida real en Colab T4 y/o RTX 4060.
+
+
+================================================================================
+M. REVISION T4 - CAPACIDAD, FP32_AMP Y GUARDAS (2026-12-10)
+================================================================================
+
+VALIDACIONES V1-V7 (locales, sin GPU) - 2026-12-10
+Archivo: Daner_Alejandro_Salazar_Colorado_Proyecto_Final.ipynb
+==============================================================================
+
+V1. COMPILACION DE LAS 18 CELDAS DE CODIGO
+  Celdas de codigo: 18 | compilan: 18
+  Indices: [3, 5, 6, 7, 8, 10, 11, 13, 15, 16, 18, 20, 21, 22, 23, 24, 26, 28]
+  Resultado: V1 PASA
+
+V2. NBFORMAT.VALIDATE
+  nbformat: 4.5 | celdas: 29 (11 markdown + 18 codigo)
+  nbformat.validate: sin errores
+  Resultado: V2 PASA
+
+V3. RESOLVEDOR CON CINCO CASOS SIMULADOS
+  (a) sin CUDA                               -> fp32     (esperado fp32    ) PASA
+  (b) CUDA 8 GB, capability 8.9              -> bf16     (esperado bf16    ) PASA
+  (c) CUDA 16 GB, capability 7.5 (T4)        -> fp32_amp (esperado fp32_amp) PASA
+  (d) CUDA 16 GB, capability 8.6             -> bf16     (esperado bf16    ) PASA
+  (e) CUDA 4 GB, capability 8.9              -> 4bit     (esperado 4bit    ) PASA
+  Resultado: V3 PASA
+
+V4. is_bf16_supported() EN TODO EL NOTEBOOK
+  Antes de la correccion: 1 aparicion (celda 3, linea 51: if torch.cuda.is_bf16_supported():)
+  Despues: 0 apariciones
+  Uso de _bf16_nativo en el codigo:
+    celda 3 L49: def _bf16_nativo():
+    celda 3 L60: if _bf16_nativo():
+    celda 3 L174: "bf16_nativo": _bf16_nativo(),
+    celda 3 L206: "bf16_nativo": _bf16_nativo(),
+    celda 3 L216: print("Capability:", CAPABILITY_STR, "| bf16 nativo:", _bf16_nativo())
+  Resultado: V4 PASA
+
+V5. LITERALES 8192 / 8 GB / 317282176 FUERA DE COMENTARIOS
+  '8192': apariciones crudas=0 | fuera de comentarios=0
+  '8 GB': apariciones crudas=0 | fuera de comentarios=0
+  '317282176': apariciones crudas=0 | fuera de comentarios=0
+  '317.282.176': apariciones crudas=0 | fuera de comentarios=0
+  Resultado: V5 PASA
+
+V6. MAX_LEN=768 Y COBERTURA 18.746/20.374
+  Celda 8: MAX_LEN_FORZADO = None | POLITICA_LONGITUD = 'subir_max_len'
+  Pares con longitud real: 20374
+  max_len  conservados      pct
+      256         1632     8.010
+      320         6739    33.076
+      384         8127    39.889
+      448        12112    59.448
+      512        13507    66.295
+      576        13727    67.375
+      640        14528    71.307
+      768        18746    92.009
+  Ningun candidato <=768 alcanza 95% (p95=794.0).
+  MAX_LEN elegido por la politica: 768
+  Cobertura en 768: 18,746/20,374 = 92.01%
+  Resultado: V6 PASA
+
+V7. GUARDA DE PERDIDA NO FINITA Y MARGEN DE VRAM PROPORCIONAL
+  Entrenamiento: backward en L131; guarda en L132 (misma lista de sentencias del bucle for de L127)
+    L131:             scaler.scale(loss).backward()
+    L132:             if not torch.isfinite(loss):
+    L133:                 raise RuntimeError(
+    L134:                     f"perdida no finita en paso {paso} con precision {PRECISION_EFECTIVA}: "
+    L135:                     f"inestabilidad numerica. No se continua."
+    L136:                 )
+  Guarda de perdida no finita en el bucle: True
+  'loss' asignada en el mismo bucle antes de la guarda: True
+  Calibracion: margen en L92: margen_gb = max(1.0, 0.1 * total_gb)
+  Margen proporcional 10% con minimo 1 GiB: True
+  Resultado: V7 PASA
+
+==============================================================================
+RESUMEN: V1=PASA | V2=PASA | V3=PASA | V4=PASA | V5=PASA | V6=PASA | V7=PASA
+
+Prueba adicional de ejecucion de la celda 3 en CPU (sin GPU):
+  DEVICE: cpu | MODO: humo
+  Capability: 0.0 | bf16 nativo: False
+  PRECISION solicitada: auto | efectiva: fp32 | USAR_4BIT: False
+  torch: 2.15.0+cpu | transformers: 5.24.1 | peft: 0.22.0
+  bitsandbytes: no instalado / no importado
+  entorno.json: capability='0.0', bf16_nativo=false, precision_efectiva='fp32'
+  EXIT=0

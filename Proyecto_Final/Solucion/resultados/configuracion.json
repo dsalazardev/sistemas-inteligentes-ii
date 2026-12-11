@@ -1,0 +1,60 @@
+{
+  "modelo": "Qwen/Qwen2.5-0.5B-Instruct",
+  "parametros_modelo": 494032768,
+  "modelo_real": "Qwen/Qwen2.5-0.5B-Instruct",
+  "dataset": "khaledmahmoud/spanish_simplification_20k",
+  "dataset_naturaleza": "sintético GPT-5.4; referencia silver standard; generador = juez",
+  "particiones": {
+    "train": 4000,
+    "val": 500,
+    "test": 1000
+  },
+  "max_len": 768,
+  "max_new_tokens": 320,
+  "max_input_tokens": 1536,
+  "epocas": 3,
+  "optimizador": "AdamW",
+  "lr": 0.0002,
+  "warmup": 0.1,
+  "weight_decay": 0.0,
+  "clip": 1.0,
+  "lote_efectivo": 8,
+  "micro_batch": 4,
+  "acum": 2,
+  "tecnica": "LoRA fp32_amp",
+  "precision": "fp32_amp",
+  "capability": "7.5",
+  "bf16_nativo": false,
+  "usa_bitsandbytes": false,
+  "hardware": {
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "vram_total_gb": 14.56,
+    "vram_free_gb": 14.39,
+    "plataforma": "Linux-6.6.159+-x86_64-with-glibc2.39"
+  },
+  "drive_respaldo": null,
+  "tiempo_entrenamiento_seg": {
+    "lora_r8": 1870,
+    "lora_r16": 1872
+  },
+  "semilla": 42,
+  "gate_015_estable": false,
+  "longitud_motivo": "subir_max_len: ningun candidato <=768 alcanzo 95%; se elige 768 y se conserva 92.01% (p95=794.0)",
+  "pares_elegibles": 18746,
+  "longitud_cobertura_pct": 92.009,
+  "tiempos_generacion_seg": {
+    "zero_shot": 372.32,
+    "few_shot": 468.4,
+    "lora_r8": 584.02,
+    "lora_r16": 579.13
+  },
+  "modo": "completo",
+  "fecha_ejecucion": "2026-12-11T04:58:44.593341",
+  "params_modelo": {
+    "id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "total": 494032768,
+    "precision": "fp32_amp"
+  },
+  "precision_efectiva": "fp32_amp"
+}
